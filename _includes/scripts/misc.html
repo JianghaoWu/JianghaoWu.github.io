@@ -23,13 +23,7 @@ $(function () {$('[data-toggle="tooltip"]').tooltip()})
 <!-- Link hover prefetch for instant navigation -->
 <script type="module" defer src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js"></script>
 
-<!-- Service Worker registration -->
 <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('{{ "/sw.js" | relative_url }}');
-    });
-  }
   // Use passive listeners where relevant
   window.addEventListener('scroll', function(){}, { passive: true });
   window.addEventListener('wheel', function(){}, { passive: true });

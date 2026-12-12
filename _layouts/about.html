@@ -1,522 +1,88 @@
----
-layout: default
----
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.9/css/weather-icons.min.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
-  <script type="text/javascript" src="https://stamen-maps.a.ssl.fastly.net/js/tile.stamen.js?v1.3.0"></script>
-  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A==" crossorigin=""/>
-  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js" integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA==" crossorigin=""></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-  <style>
-    /* 全局字体样式优化 */
-    body {
-      font-family: 'Inter', 'PingFang SC', 'Noto Sans', 'Segoe UI', sans-serif;
-      font-weight: 400;
-      color: #333;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    h3, h4 {
-      font-weight: 600;
-      color: #2c2c2c;
-      margin-top: 20px;
-      margin-bottom: 10px;
-      font-family: 'Inter', 'PingFang SC', 'Segoe UI', sans-serif;
-      letter-spacing: 0.2px;
-    }
-
-    li {
-      line-height: 1.6;
-      margin-bottom: 6px;
-      font-size: 15.5px;
-    }
-
-    ul {
-      margin-top: 6px;
-      margin-bottom: 18px;
-      padding-left: 22px;
-    }
-  </style>
-</head>
-<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.9/css/weather-icons.min.css" /> -->
-
-
-
-
-<!-- Panelbear Analytics - We respect your privacy -->
-<script async src="https://cdn.panelbear.com/analytics.js?site=93OoYW0z85N"></script>
-<script>
-    window.panelbear = window.panelbear || function() { (window.panelbear.q = window.panelbear.q || []).push(arguments); };
-    panelbear('config', { site: '93OoYW0z85N' });
-</script>
-
-
-
-<div class="post">
-
-  <header class="post-header">
-    <h3 class="post-title">
-     {% if site.title != "blank" %}<span class="font-weight-thin">{{ site.first_name }}</span> {{ site.middle_name }} {{ site.last_name }} &nbsp; <span style="font-family: 'PingFang SC', serif; color: #504c4c;">伍江浩</span> {% else %}{{ site.title }}
-     {% endif %}
-    </h3>
-    <!-- <div class="job-info" style="margin-top: 10px; text-align: left;>
-      <p style="color: #402F7C; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 14px;">
-        PhD Student @ Monash University<br>
-      </p>
-    </div> -->
-    <div>
-      <span id="date" style="color: rgb(53, 52, 52); font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif"></span>.
-    </div>
-
-
-
-    <script>
-      const dateElement = document.getElementById('date');
-      const today = new Date();
-      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-      dateElement.textContent = today.toLocaleDateString('en-US', options);
-    </script>
-    
-    <div>
-      <span style="color: rgb(57, 56, 56); font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif">  </span>
-      <span id="weather-text" style="color: rgb(65, 64, 64); font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif"></span>
-      <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Melbourne Weather Icon</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.9/css/weather-icons.min.css">
-  <style>
-    #weather-icon i {
-      color: grey;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }} · 伍江浩</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="canonical" href="{{ '/' | absolute_url }}">
+  <meta property="og:title" content="{{ site.title }} · Monash University">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="{{ '/' | absolute_url }}">
+  <meta property="og:image" content="{{ '/assets/img/home/jianghao.webp' | absolute_url }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/home/mark.svg' | relative_url }}">
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    try {
+      if (localStorage.getItem('jw-theme') === 'dark') root.dataset.theme = 'dark';
+      if (localStorage.getItem('jw-language') === 'zh-CN') root.lang = 'zh-CN';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/home.js' | relative_url }}"></script>
 </head>
 <body>
-  <div id="weather-icon"></div>
-    
-    </div>
-
-
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script>
-      $(document).ready(function () {
-        const apiKey = '916a98b48a576641bb870cfd458d045f';
-        const city = 'Melbourne';
-        const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
-
-        fetch(url)
-          .then((response) => response.json())
-          .then((data) => {
-            const weatherCode = data.weather[0].id;
-            const iconClass = `wi wi-owm-${weatherCode}`;
-            $('#weather-icon').addClass(iconClass);
-          })
-          .catch((error) => console.error('Error fetching weather data:', error));
-      });
-    </script>
-
-    
-    <script>
-      const textElement = document.getElementById('weather-text');
-      const apiKey = '916a98b48a576641bb870cfd458d045f';
-      const city = 'Melbourne';
-      const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
-
-      fetch(url)
-        .then(response => response.json())
-        .then(data => {
-          const temperature = (data.main.temp).toFixed(1);
-          const fahrenheit = ((temperature * 9/5) + 32).toFixed(1);
-          const description = data.weather[0].description;
-          textElement.textContent = `@${city} ${temperature}°C / ${fahrenheit}°F, ${description}.`;
-        })
-        .catch(error => {
-          console.error('Error fetching weather data:', error);
-          textElement.textContent = 'Unable to fetch weather data.';
-        });
-    </script>
-    
-   </small>
-
-  </header>
-  <br>
-  <article style="max-width: 780px">
-    {% if page.profile %}
-    <div class="profile float-right" >
-      {% if page.profile.image %}
-        <img class="img-fluid rounded profile-image" src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" style="width:100%; max-width: 375px; margin-top: 30px; border: none; margin-left: -47px;">
-      {% endif %}
-      <div class="profile-name" style="margin-top: 10px; text-align: left; margin-left: -40px;">
-        <p style="color: #402F7C; font-size: 15px;">PhD Student @ Monash University </p>
-      <!-- <div class="email-container" style="margin-top: 10px; text-align: left; margin-left: -47px;">
-        <a href="mailto:ningding.cs@gmail.com" style="text-decoration: none; color: #402F7C; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 14px; transition: color 0.3s ease;">
-          <i class="fas fa-envelope" style="margin-right: 5px;"></i>
-          ningding.cs AT gmail DOT com
-        </a>
-      </div> -->
-    </div>
-      
-
-
-    </div>
-    <div class="profile-text">
-      <div class="clearfix" style="width: 100%; max-width: 800px; padding-left: 52px;">
-        {{ content }}
+  {% include home-icons.html %}
+  <a class="skip" href="#about"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a href="#about" class="signature" aria-label="Jianghao Wu">Jianghao Wu</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#about" aria-current="location"><span class="en">About</span><span class="zh">关于我</span></a>
+        <a href="#news"><span class="en">News</span><span class="zh">近况</span></a>
+        <a href="#publications"><span class="en">Publications</span><span class="zh">论文</span></a>
+        <a href="#experience"><span class="en">Experience</span><span class="zh">经历</span></a>
+        <a href="#service"><span class="en">Service</span><span class="zh">学术服务</span></a>
+      </nav>
+      <div class="utilities with-js">
+        <button id="language"><span class="en" lang="zh-CN">中文</span><span class="zh" lang="en">EN</span></button>
+        <button id="theme" class="icon-button" aria-label="Dark mode" aria-pressed="false" data-zh="深色模式">
+          <svg class="icon light"><use href="#i-moon"/></svg><svg class="icon dark"><use href="#i-sun"/></svg>
+        </button>
+        <button id="menu" class="icon-button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-zh="菜单">
+          <svg class="icon collapsed"><use href="#i-menu"/></svg><svg class="icon expanded"><use href="#i-x"/></svg>
+        </button>
       </div>
     </div>
-
-    {% endif %}
-
-
-
-  </article>
-
-
-  <!-- <div class="recruitment-infobox" style="width: 88%; background: transparent; margin-top: 15px; margin-bottom: 0px;">
-    <div class="infobox-header" onclick="toggleInfobox()">
-      <i class="fas fa-plus-circle toggle-icon"></i>
-      <h6 style="margin: 0; color: #3E3E3E; font-size: 15px; font-weight: 400; display: flex; align-items: center; width: 100%;">
-        <span>Lab Information</span>
-        <span class="lab-header-links" style="display: flex; margin-left: 150px;">
-          <a href="https://c3i.ee.tsinghua.edu.cn/en/" target="_blank" class="lab-link" style="font-weight: 400; margin-right:30px;">
-            <i class="fas fas fa-project-diagram" style="font-size: 1em;"></i> Group Homepage
-          </a>
-          <a href="https://github.com/PRIME-RL" target="_blank" class="lab-link" style="font-weight: 400; margin-right:7px;">
-            <i class="fab fa-github"></i> PRIME-RL,
-          </a>
-          <a href="https://github.com/TsinghuaC3I" target="_blank" class="lab-link" style="font-weight: 400;margin-right:40px;">
-            THU-C3I
-          </a>
-        </span>
-      </h6>
-    </div>
-    <div class="infobox-content" style="display: none;">
-      <p>Our group is looking for self-motivated Ph.D. students, Postdocs, and interns. Research topics include but are not limited to scalable reinforcement learning, fundamental theories, scientific applications of reasoning language models.  </p>
-      <p>
-      If you are interested, please drop me an email to <b>ningding.cs@gmail.com</b> or <b>dingning@mail.tsinghua.edu.cn</b> with your CV and research interests.</p>
-    </div>
-  </div> -->
-
-  <div class="recruitment-infobox" style="width: 88%; background: transparent; margin-top: 15px; margin-bottom: 0px;">
-    <div class="infobox-header" onclick="toggleInfobox()">
-      <i class="fas fa-plus-circle toggle-icon"></i>
-      <h6 style="margin: 0; color: #3E3E3E; font-size: 15px; font-weight: 400; display: flex; align-items: center; width: 100%;">
-        <span>Collaboration & Opportunities</span>
-      </h6>
-    </div>
-    <div class="infobox-content" style="display: none;">
-      <p>I am currently open to research collaboration and visiting/internship opportunities related to <b>LLM post-training</b>, <b>test-time adaptation</b>, <b>medical image analysis</b>, and <b>foundation models</b>. 
-      </p>
-      <p>If you are interested in collaboration or research discussions, feel free to contact me via <b>jianghao.wu@monash.edu</b>.</p>
-    </div>
-  </div>
-
-  
-  <style>
-    .lab-links {
-  margin-top: 6px;
-  display: flex;
-  gap: 20px;
-}
-.lab-link {
-  display: flex;
-  align-items: center;
-  font-size: 15px;
-  color: #365485;
-  text-decoration: none;
-  transition: color 0.18s;
-  font-weight: 500;
-}
-.lab-link:hover {
-  color: #1768ac;
-  text-decoration: underline;
-}
-.lab-link i {
-  font-size: 1.13em;
-  margin-right: 7px;
-  color: #5172a1;
-  vertical-align: middle;
-  transition: color 0.15s;
-}
-.lab-link:hover i {
-  color: #1768ac;
-}
-    .recruitment-infobox {
-      margin: 25px 0;
-      border-radius: 12px;
-      background-color: rgba(240, 245, 250, 0.5);
-      overflow: hidden;
-      width: 100%; /* 使用整个宽度 */
-      max-width: none; /* 取消最大宽度限制 */
-      transition: all 0.3s ease;
-    }
-    .recruitment-infobox:hover {
-      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-      transform: translateY(-2px);
-    }
-    .infobox-header {
-      padding: 14px 18px;
-      background: linear-gradient(to right, rgba(240, 244, 249, 0.8), rgba(245, 249, 252, 0.8)); /* Increased transparency */
-      font-size: 16px;
-      font-weight: 500;
-      color: #3a4a64;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      transition: all 0.2s;
-    }
-    .infobox-header:hover {
-      background: linear-gradient(to right, #e8f2fa, #edf5fc);
-    }
-    .toggle-icon {
-      margin-right: 12px;
-      color: #4a6fa5;
-      transition: transform 0.3s ease, color 0.2s;
-    }
-    .toggle-icon.open {
-      transform: rotate(45deg);
-      color: #3a5a8c;
-    }
-    .infobox-content {
-      padding: 18px;
-      line-height: 1.6;
-      color: #445566;
-      background-color: rgba(255,255,255,0.8);
-    }
-    .infobox-content p {
-      margin-bottom: 12px;
-    }
-    .infobox-content b {
-      color: #3a4a64;
-      font-weight: 600;
-    }
-  </style>
-  
-  <script>
-    function toggleInfobox() {
-      const content = document.querySelector('.infobox-content');
-      const icon = document.querySelector('.toggle-icon');
-      if (content.style.display === 'none') {
-        content.style.display = 'block';
-        icon.classList.add('open');
-        icon.classList.remove('fa-plus-circle');
-        icon.classList.add('fa-times-circle');
-      } else {
-        content.style.display = 'none';
-        icon.classList.remove('open');
-        icon.classList.remove('fa-times-circle');
-        icon.classList.add('fa-plus-circle');
-      }
-    }
-  </script>
-  
-
-  <div class="post">
-
-
-    <!-- <div style="background-color: #F9F7FB; padding: 15px; border-radius: 8px; max-width: 730px;">
-      <p style="color: #402F7C; margin: 0;">
-        I will be recruiting.
-      </p>
-    </div> -->
-
-
-    <!-- <p style="margin: 5px 0;">The <a href="https://www.nature.com/articles/s42256-023-00626-4" style="color: #0076df;">delta tuning</a> paper gets published on <a href="https://www.nature.com/natmachintell/" style="color: #0076df;">Nature Machine Intelligence</a>, and it is selected as the cover article of the journal's <a href="https://www.nature.com/natmachintell/volumes/5/issues/3" style="color: #0076df;">March issue</a>.</p> -->
-
-
-    <!-- <div class="news-infobox" style="border: 0px solid #828282; border-radius: 10px; padding: 10px; background-color: #c397ed09; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); max-width: 730px; margin-left: -0px;"> -->
-      <br>
-
-
-    <div class="news-infobox" style="
-        border: 0px solid #828282; 
-        border-radius: 10px; 
-        padding: 11px; 
-        padding-top: 10px;
-        max-width: 730px; 
-        margin-left: -0px;
-        transition: box-shadow 0.3s ease, background-color 0.3s ease;
-        overflow-y: auto;
-        max-height: 250px;
-    " 
-    onmouseover="this.style.boxShadow='0 7px 26px rgba(58,175,169,0.13)'; this.style.backgroundColor='#fcfefe';"
-    onmouseout="this.style.boxShadow='0 2px 8px rgba(58,175,169,0.06)'; this.style.backgroundColor='#f8fafb';">
-
-    <style>
-      .news-infobox {
-        background: #f8fafb; 
-        border-radius: 14px;
-        padding: 28px 22px 18px 22px;
-        box-shadow: 0 2px 8px rgba(58,175,169,0.06);
-        transition: box-shadow 0.3s, background 0.3s;
-        max-width: 730px;
-        border: 1px solid #dbecec;
-      }
-      
-      .news-infobox:hover {
-        box-shadow: 0 7px 26px rgba(58,175,169,0.13);
-        background: #f3faf9;
-      }
-      
-      .news-infobox ul {
-        padding: 0;
-        margin: 0;
-        overflow-y: auto;
-      }
-      
-      .news-infobox ul li {
-        margin-bottom: 13px;
-        padding: 12px 12px 4px 10px;
-        border-radius: 7px;
-        background: none;
-      }
-      
-      .news-infobox ul li:last-child {
-        margin-bottom: 0;
-        padding-bottom: 0;
-      }
-      
-      .news-infobox h6 {
-        font-size: 15.5px;
-        margin: 0 0 4px 0;
-        color: #2e3539;      /* 比正文色略深但不刺眼 */
-        font-weight: 450;    /* 稍加粗而已 */
-        letter-spacing: 0.01em;
-        line-height: 1.4;
-      }
-            
-      .news-infobox span {
-        display: block;
-        margin-bottom: 4px;
-        color: #5b7b88;
-        font-size: 0.9em;
-      }
-      
-      .news-infobox p {
-        margin: 5px 0 0 0;
-        line-height: 1.7;
-        color: #294550;
-        font-size: 15px;
-      }
-      
-
-.news-infobox a {
-  color: #48656b;
-  
-  text-underline-offset: 1.5px;
-  transition: color 0.18s, background 0.18s;
-  border-radius: 4px;
-  padding: 0 2px;
-  font-weight: 500;
-}
-.news-infobox a:hover,
-.news-infobox a:focus {
-  color: #044068;
-  background: #ebf7fa;
-  text-decoration: underline;
-}
-      </style>
-      <ul style="list-style-type: none; padding: 0;">
-        <li style="margin-bottom: 10px;">
-          <h6 style="margin: 0;  font-size: 15px;">Awarded the IEEE TMI "Certificate of Excellence"</h6>
-          <span style="color: #828282; font-size: 0.8em;">December 2025</span>
-          <p style="margin: 5px 0;"> Recipient of the <a href="https://ieeetmi.org/certificates-2025/">IEEE Transactions on Medical Imaging “Certificate of Excellence” (Silver Award, one of 28), in recognition of outstanding service as a reviewer in 2025. </a>
-          </p>
-        <li style="margin-bottom: 10px;">
-          <h6 style="margin: 0;  font-size: 15px;">New Research on test-time adaptation for image segmentation is accepted by IEEE TIP"</h6>
-          <span style="color: #828282; font-size: 0.8em;">December 2025</span>
-          <p style="margin: 5px 0;"> Introducing <a href="https://ieeexplore.ieee.org/document/11311445/">A3-TTA: Adaptive Anchor Alignment Test-Time Adaptation for Image Segmentation </a>
-          </p>
-        </li>
-        <li style="margin-bottom: 10px;">
-          <h6 style="margin: 0;  font-size: 15px;">New Research on single-image test-time adaptation for medical image segmentation is accepted by MedIA</h6>
-          <span style="color: #828282; font-size: 0.8em;">October 2025</span>
-          <p style="margin: 5px 0;"> Introducing <a href="https://www.sciencedirect.com/science/article/pii/S1361841525004050">SicTTA: Single image continual test time adaptation for medical image segmentation. </a>
-          </p>
-        </li>
-        <li style="margin-bottom: 10px;">
-          <h6 style="margin: 0;  font-size: 15px;">New Research on self-supervision for medical image segmentation is accepted by IEEE TIP</h6>
-          <span style="color: #828282; font-size: 0.8em;">September 2025</span>
-          <p style="margin: 5px 0;"> Introducing <a href="https://ieeexplore.ieee.org/abstract/document/11175343">Volume Fusion-Based Self-Supervised Pretraining for 3D Medical Image Segmentation. </a>
-          </p>
-        </li>
-        
-      </ul>
-    </div>
-
-<!-- Add a sidebar with content -->
-
-
-
-
-
-</article>
-    {% if page.selected_papers %}
+  </header>
+  <main>
+    <section id="about" class="intro" aria-labelledby="name">
+      <div class="wrap hero">
+        <div class="city" aria-hidden="true"></div>
+        <div class="identity">
+          <h1 id="name">{{ site.title }} <span lang="zh-CN">伍江浩</span></h1>
+          <div class="position">
+            <span class="en">PhD Student at <a href="https://www.monash.edu/">Monash University</a></span>
+            <span class="zh"><a href="https://www.monash.edu/">蒙纳士大学</a>博士生</span>
+            <span class="place"><svg class="icon"><use href="#i-map-pin"/></svg><span class="en">Melbourne, Australia</span><span class="zh">澳大利亚，墨尔本</span></span>
+          </div>
+        </div>
+        <img class="portrait" src="{{ '/assets/img/home/jianghao.webp' | relative_url }}" alt="Jianghao Wu" width="600" height="600" fetchpriority="high">
+        <div class="bio">{{ content }}</div>
+        <div class="contact">
+          <a class="email" title="{{ site.email }}" href="mailto:{{ site.email }}"><svg class="icon"><use href="#i-mail"/></svg><span class="en">Email</span><span class="zh">邮箱</span></a>
+          <a href="{{ site.scholar_url | escape }}"><svg class="icon"><use href="#i-googlescholar"/></svg><span>Google Scholar</span></a>
+          <a href="https://github.com/{{ site.github_username }}"><svg class="icon"><use href="#i-github"/></svg><span>GitHub</span></a>
+          <a href="https://orcid.org/{{ site.orcid_id }}"><svg class="icon"><use href="#i-orcid"/></svg><span>ORCID</span></a>
+          <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/"><svg class="icon"><use href="#i-linkedin"/></svg><span>LinkedIn</span></a>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      {% include updates.html %}
       {% include selected_papers.html %}
-    {% endif %}
-    {% if page.news %}
-      {% include news.html %}
-    {% endif %}
-<br>
-
-
-
-
-
-<h4>Awards</h4>
-<ul>
-  <li>National Scholarship, 2023</li>
-  <li>1<sup>st</sup> IEEE TMI "Certificate of Excellence" Reviewer (Silver Award) 2025</li>
-  <li>1<sup>st</sup> Place Award in MMIS-2024 @ ACM MM 2024</li>
-  <li>2<sup>nd</sup> Place Award in MBH-Seg @ MICCAI 2024</li>
-  <li>2<sup>nd</sup> Place Award in FLARE @ MICCAI 2025</li>
-  <li>3<sup>rd</sup> Place Award in SegRap @ MICCAI 2025</li>
-</ul>
-
-<h4>Research Experience</h4>
-<ul>
-  <li>Mohamed bin Zayed University of Artificial Intelligence (MBZUAI), 2025.02 - 2025.05</li>
-  <li>University of Electronic Science and Technology of China (UESTC), 2024.07 - 2025.02</li>
-  <li>Shanghai Artificial Intelligence Laboratory, 2022.11 - 2024.02</li>
-  <li>SenseTime, 2022.03 - 2022.07</li>
-  <li>Huaxi Precision Medical Technology, 2022.07 - 2022.08</li>
-</ul>
-
-<h4>Service</h4>
-<ul>
-  <li>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</li>
-  <li>IEEE Transactions on Medical Imaging (TMI)</li>
-  <li>IEEE Transactions on Image Processing (TIP)</li>
-  <li>IEEE Transactions on Neural Networks and Learning Systems (TNNLS)</li>
-  <li>IEEE Transactions on Industrial Informatics (TII)</li>
-  <li>IEEE Transactions on Neural Systems & Rehabilitation Engineering (TNSRE)</li>
-  <li>IEEE Transactions on Emerging Topics in Computational Intelligence (TETCI)</li>
-  <li>Journal of Biomedical and Health Informatics (JBHI)</li>
-  <li>IEEE Sensors Journal</li>
-  <li>Medical Physics</li>
-  <li>International Conference on Medical Image Computing and Computer-Assisted Intervention (MICCAI)</li>
-  <li>ACM Multimedia (ACM MM)</li>
-  <li>IEEE International Symposium on Biomedical Imaging (ISBI)</li>
-</ul>
-
-
-
-<!-- Hit Counter -->
-<div align="center">
-  <a href="https://www.hitwebcounter.com/" target="_blank" rel="noopener">
-    <img
-      src="https://hitwebcounter.com/counter/counter.php?page=21446134&style=0007&nbdigits=5&type=page&initCount=0"
-      title="Conversion Tools"
-      alt="Conversion Tools"
-      border="0"
-    />
-  </a>
-</div>
+      {% include academic-history.html %}
+    </div>
+  </main>
+  <footer class="wrap">
+    <div>
+      <p class="en">Interested in collaborating? <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      <p class="zh">欢迎交流与合作。<a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      <p>© {{ site.time | date: '%Y' }} {{ site.title }} <span class="divider">·</span> <span class="en">Updated {{ site.time | date: '%B %Y' }}</span><span class="zh">{{ site.time | date: '%Y 年 %m 月更新' }}</span></p>
+    </div>
+    <a href="#about" class="action"><span class="en">Back to top</span><span class="zh">回到顶部</span><svg class="icon"><use href="#i-arrow-up"/></svg></a>
+  </footer>
+</body>
+</html>

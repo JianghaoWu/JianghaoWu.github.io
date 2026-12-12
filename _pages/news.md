@@ -1,8 +1,6 @@
 ---
-layout: page
-title: news
+layout: archive-link
+title: News
+section: news
 permalink: /news/
-nav: false 
 ---
-
-{% include news.html %}

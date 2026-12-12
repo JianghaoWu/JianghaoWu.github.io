@@ -1,0 +1,33 @@
+- date: 2026-09
+  en: '**IEEE TIP** published [SAM-TTA](https://doi.org/10.1109/TIP.2026.3732647), our method for adapting SAM to medical images at test time.'
+  zh: '我们关于医学图像分割测试时自适应的工作 [SAM-TTA](https://doi.org/10.1109/TIP.2026.3732647) 发表于 **IEEE TIP**。'
+- date: 2026-09
+  en: 'At **MICCAI 2026**, we introduced [VRUGA](https://papers.miccai.org/miccai-2026/1145-Paper3198.html) for active learning in medical visual question answering.'
+  zh: '我们关于医学多模态模型主动学习的论文 [VRUGA](https://papers.miccai.org/miccai-2026/1145-Paper3198.html) 发表于 **MICCAI 2026**。'
+- date: 2026-07
+  en: 'Our **ICML 2026** paper [SHIFT](https://proceedings.mlr.press/v306/wu26d.html) uses a single reasoning rollout to select training data.'
+  zh: '我们提出的强化学习训练数据选择方法 [SHIFT](https://proceedings.mlr.press/v306/wu26d.html) 发表于 **ICML 2026**。'
+- date: 2026-07
+  en: '**Findings of ACL 2026** includes [TAGS](https://aclanthology.org/2026.findings-acl.757/), our framework for retrieval-augmented reasoning.'
+  zh: '我们关于检索增强推理的工作 [TAGS](https://aclanthology.org/2026.findings-acl.757/) 发表于 **ACL 2026 Findings**。'
+- date: 2026-04
+  en: 'Our [DINOv3-guided approach to CT generation](https://doi.org/10.1109/ISBI61048.2026.11515676) was an oral presentation at **ISBI 2026**.'
+  zh: '我们关于 [DINOv3 引导的 CT 生成](https://doi.org/10.1109/ISBI61048.2026.11515676)的工作在 **ISBI 2026** 进行了口头报告。'
+- date: 2026-02
+  en: '**Medical Image Analysis** published [SicTTA](https://doi.org/10.1016/j.media.2025.103859) on continual adaptation with a single image at a time.'
+  zh: '关于单图像持续测试时自适应的研究 [SicTTA](https://doi.org/10.1016/j.media.2025.103859) 发表于 **Medical Image Analysis**。'
+- date: 2025-12
+  en: 'I received the [Silver Certificate of Excellence](https://ieeetmi.org/certificates-2025/) from **IEEE TMI** for my work as a reviewer.'
+  zh: '获得 **IEEE TMI** [优秀审稿人银奖](https://ieeetmi.org/certificates-2025/)。'
+- date: 2025-12
+  en: '**IEEE TIP** published [A3-TTA](https://doi.org/10.1109/TIP.2025.3644789) on adaptive anchor alignment for image segmentation.'
+  zh: '我们关于图像分割中自适应锚点对齐的工作 [A3-TTA](https://doi.org/10.1109/TIP.2025.3644789) 发表于 **IEEE TIP**。'
+- date: 2025-09
+  en: 'Our [volume fusion method](https://doi.org/10.1109/TIP.2025.3610249) for self-supervised pretraining appeared in **IEEE TIP**.'
+  zh: '基于[体数据融合的自监督预训练方法](https://doi.org/10.1109/TIP.2025.3610249)发表于 **IEEE TIP**。'
+- date: 2025-09
+  en: 'Three papers appeared at **MICCAI 2025** — [FDAS](https://papers.miccai.org/miccai-2025/0324-Paper2967.html), [DGHFA](https://doi.org/10.1007/978-3-032-04978-0_14) and [TEGDA](https://papers.miccai.org/miccai-2025/0906-Paper2263.html).'
+  zh: '[FDAS](https://papers.miccai.org/miccai-2025/0324-Paper2967.html)、[DGHFA](https://doi.org/10.1007/978-3-032-04978-0_14) 和 [TEGDA](https://papers.miccai.org/miccai-2025/0906-Paper2263.html) 三篇论文发表于 **MICCAI 2025**。'
+- date: 2024-10
+  en: 'Our team won first place in **MMIS** at ACM Multimedia and second place in **MBH-Seg** at MICCAI.'
+  zh: '团队获得 ACM Multimedia **MMIS** 挑战赛冠军和 MICCAI **MBH-Seg** 挑战赛亚军。'

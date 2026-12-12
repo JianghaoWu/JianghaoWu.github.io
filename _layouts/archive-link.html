@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ page.title }} · {{ site.title }}</title>
+  <meta http-equiv="refresh" content="0;url={{ '/' | relative_url }}#all-{{ page.section }}">
+  <link rel="canonical" href="{{ '/' | absolute_url }}#{{ page.section }}">
+</head>
+<body>
+  <a href="{{ '/' | relative_url }}#all-{{ page.section }}">View all {{ page.section }}</a>
+</body>
+</html>

@@ -47,6 +47,7 @@ gitlab_username:  # your GitLab user name
 twitter_username: #stingning # your Twitter handle
 linkedin_username: jianghao-wu-1499242a4 # your LinkedIn user name
 scholar_userid:  f5f1xvYAAAAJ&hl=en # your Google Scholar ID uZXQuYAAAAAJ
+scholar_url: "https://scholar.google.com.hk/citations?hl=en&user=f5f1xvYAAAAJ&view_op=list_works&sortby=pubdate"
 orcid_id: 0000-0001-9743-9316 # your ORCID ID
 medium_username: # your Medium username
 quora_username: # your Quora username
@@ -127,14 +128,10 @@ keep_files:
 # Plug-ins
 plugins:
   - jekyll-email-protect
-  - jekyll-github-metadata
   - jekyll-paginate-v2
   - jekyll/scholar
   - jekyll-twitter-plugin
   - jemoji
-
-# Extras
-github: [metadata]
 
 # -----------------------------------------------------------------------------
 # Jekyll Scholar
@@ -151,6 +148,7 @@ scholar:
   source: /_bibliography/
   bibliography: papers.bib
   bibliography_template: bib
+  bibtex_skip_fields: [abbr, selected, code, preview, presentation, alias, art, arxiv, month_numeric]
 
   replace_strings: true
   join_strings: true
